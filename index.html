@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Code and research | Magdala Labs</title>
+  <meta name="description" content="Run local examples for TokenFoundry Core and Flashpoint. Find the source code, synthetic correctness checks, research protocol and benchmark methods.">
+  <link rel="canonical" href="https://magda-la.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Magdala Labs">
+  <meta property="og:title" content="Code and research | Magdala Labs">
+  <meta property="og:description" content="Forecast monthly orders or verify a saved WebAssembly result. Inspect the code, checks and research methods behind each example.">
+  <meta property="og:url" content="https://magda-la.github.io/">
+  <meta property="og:image" content="https://magda-la.github.io/assets/avatar.png">
+  <meta property="og:image:alt" content="Magdala Labs">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="identity" href="#top"><img src="assets/icon.svg" width="44" height="44" alt="">Magdala Labs</a>
+    <nav aria-label="Index">
+      <a href="#examples">Examples</a>
+      <a href="#research">Research</a>
+      <a href="https://github.com/Magda-la">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro" id="examples">
+      <div>
+        <p class="label rule">Developer index</p>
+        <h1>Code examples</h1>
+      </div>
+      <p class="start">Clone the <a href="https://github.com/Magda-la/examples">examples repository</a> on macOS or Linux. Run either example with synthetic data, without a language model or cloud account.</p>
+    </div>
+
+    <section aria-label="Local examples" class="projects">
+      <article aria-labelledby="tokenfoundry">
+        <p class="label">Local API <span>/</span> Developer alpha</p>
+        <h2 id="tokenfoundry"><a href="https://github.com/Magda-la/tokenfoundry" aria-label="TokenFoundry Core repository on GitHub">TokenFoundry Core <span aria-hidden="true">↗</span></a></h2>
+        <p>How many orders should we expect in September? Compare a fitted trend with repeating August’s order count.</p>
+
+        <figure>
+          <figcaption>
+            <strong>Orders in 2025</strong>
+            <a href="https://github.com/Magda-la/examples/blob/main/forecast.py">forecast.py</a>
+          </figcaption>
+          <svg class="plot" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="plot-title">Monthly orders and expected September forecast</title>
+            <desc id="plot-desc">Synthetic monthly counts from January to August: 12, 14, 16, 18, 20, 22, 24, 26. The dotted line projects 28 orders for September. The flat baseline repeats August’s 26 orders.</desc>
+            <g class="grid">
+              <line x2="100%" y1="24" y2="24"/>
+              <line x2="100%" y1="60" y2="60"/>
+              <line x2="100%" y1="96" y2="96"/>
+            </g>
+            <g class="trend">
+              <line x2="87.5%" y1="96" y2="33"/>
+              <line x1="87.5%" y1="33" x2="100%" y2="24" stroke-dasharray="3 3"/>
+            </g>
+            <g class="baseline">
+              <line x1="87.5%" y1="33" x2="100%" y2="33"/>
+              <rect x="100%" y="33" width="5" height="5" transform="translate(-2.5,-2.5)"/>
+              <text x="100%" y="51">26</text>
+            </g>
+            <g class="points">
+              <circle cx="0" cy="96" r="3"/><text x="0" y="84">12</text>
+              <circle cx="12.5%" cy="87" r="3"/><text x="12.5%" y="75">14</text>
+              <circle cx="25%" cy="78" r="3"/><text x="25%" y="66">16</text>
+              <circle cx="37.5%" cy="69" r="3"/><text x="37.5%" y="57">18</text>
+              <circle cx="50%" cy="60" r="3"/><text x="50%" y="48">20</text>
+              <circle cx="62.5%" cy="51" r="3"/><text x="62.5%" y="39">22</text>
+              <circle cx="75%" cy="42" r="3"/><text x="75%" y="30">24</text>
+              <circle cx="87.5%" cy="33" r="3"/><text x="87.5%" y="21">26</text>
+              <circle class="estimate" cx="100%" cy="24" r="4"/><text x="100%" y="11">28</text>
+            </g>
+            <g class="months">
+              <text x="0" y="121">Jan</text><text x="12.5%" y="121">Feb</text><text x="25%" y="121">Mar</text>
+              <text x="37.5%" y="121">Apr</text><text x="50%" y="121">May</text><text x="62.5%" y="121">Jun</text>
+              <text x="75%" y="121">Jul</text><text x="87.5%" y="121">Aug</text><text x="100%" y="121">Sep</text>
+            </g>
+          </svg>
+          <p>Forecast: <strong>28 orders</strong>. Baseline: <strong>26</strong>.</p>
+        </figure>
+
+        <p class="requirements">Git and Python 3.12. Leave port 18495 free.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/Magda-la/examples#forecast-monthly-orders">Forecast monthly orders</a>
+          <a href="https://github.com/Magda-la/tokenfoundry/blob/main/docs/endpoint.md">API guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article aria-labelledby="flashpoint">
+        <p class="label">Rust engine <span>/</span> Parallel jobs</p>
+        <h2 id="flashpoint"><a href="https://github.com/Magda-la/flashpoint" aria-label="Flashpoint repository on GitHub">Flashpoint <span aria-hidden="true">↗</span></a></h2>
+        <p>Can you retrieve a result after the runner exits? Square 12 in WebAssembly, then look it up by ID in a second process.</p>
+
+        <figure>
+          <figcaption>
+            <strong>Job: <code>square-12</code></strong>
+            <a href="https://github.com/Magda-la/examples/blob/main/square.sh">square.sh</a>
+          </figcaption>
+          <div class="trace">
+            <div><code>run</code><span>12 × 12</span><i aria-hidden="true"></i><strong>144</strong></div>
+            <div><code>get</code><span>square-12</span><i aria-hidden="true"></i><strong>144</strong></div>
+          </div>
+          <p>Expected result: <strong>144</strong> from both commands.</p>
+        </figure>
+
+        <p class="requirements">Git, stable Rust, a C toolchain and <code>protoc</code>.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/Magda-la/examples#verify-a-saved-result">Verify a saved result</a>
+          <a href="https://github.com/Magda-la/flashpoint/blob/main/engine/README.md">Engine guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="methods" id="research" aria-labelledby="methods-title">
+      <h2 id="methods-title">Research and benchmarks</h2>
+      <div class="entry">
+        <h3><a href="https://github.com/Magda-la/benchmarks">Correctness checks <span aria-hidden="true">↗</span></a></h3>
+        <p>TokenFoundry must reject an incomplete series. Flashpoint must retain the result and attempt&nbsp;ID. These checks test behaviour, not speed or forecast accuracy.</p>
+        <a href="https://github.com/Magda-la/benchmarks/blob/main/check.py">Inspect <code>check.py</code></a>
+      </div>
+      <div class="entry">
+        <h3><a href="https://github.com/Magda-la/research">ML-001: parallel execution <span aria-hidden="true">↗</span></a></h3>
+        <p>When is parallel execution faster? This proposed experiment compares a local loop with one and two runners. Keep the CPU budget fixed and time each batch until the last result is verified.</p>
+        <a href="https://github.com/Magda-la/research#protocol">Read the protocol</a>
+      </div>
+      <div class="entry">
+        <h3><a href="https://github.com/Magda-la/flashpoint#benchmarks">Flashpoint timings <span aria-hidden="true">↗</span></a></h3>
+        <p>The lab notes distinguish start-up, dispatch and completion times. The WebAssembly jobs square integers. They do not measure model inference.</p>
+        <a href="https://github.com/Magda-la/flashpoint/blob/main/engine/lab/LIVE.md">See the lab notes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p class="motto rule">Observe. Question. Verify.</p>
+    <nav aria-label="Magdala Labs">
+      <a href="https://github.com/Magda-la/.github">Lab brief <span aria-hidden="true">↗</span></a>
+      <a href="https://magda.la/">magda.la <span aria-hidden="true">↗</span></a>
+      <a href="https://magda.la/#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+</body>
+</html>
